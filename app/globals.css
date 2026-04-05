@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bs-primary: #0984e3;
+  --bs-primary-rgb: 9, 132, 227;
+  --bs-dark: #2d3436;
+  --bs-dark-rgb: 45, 52, 54;
+  --bs-body-bg: #f4f7f6;
+  --bs-body-color: #333;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+    scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ══════════════════════════════
+   NAVBAR CUSTOM HOVER
+══════════════════════════════ */
+.nav-link-custom {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+.nav-link-custom:hover {
+    color: #ffffff;
+    background-color: var(--bs-primary);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ══════════════════════════════
+   PROFILE IMAGE EFFECT
+══════════════════════════════ */
+.profile-img-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+.profile-img-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 2px solid rgba(9, 132, 227, 0.2);
+    border-radius: 20px;
+    transform: rotate(3deg);
+}
+.profile-img-wrapper img {
+    border: 3px solid var(--bs-primary);
+    object-position: top center;
+}
+
+/* ══════════════════════════════
+   CUSTOM SECTION BG
+══════════════════════════════ */
+.bg-page-secondary {
+    background-color: #dfe6e9;
+}
+
+/* ══════════════════════════════
+   CARD HOVER EFFECT & BULLETS
+══════════════════════════════ */
+.card-hover {
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+.card-hover:hover {
+    box-shadow: 0 8px 28px rgba(9, 132, 227, 0.15) !important;
+    transform: translateY(-5px);
+}
+.card-subtitle-custom {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+}
+
+.custom-list {
+    list-style: none;
+    padding-left: 0;
+}
+.custom-list li {
+    position: relative;
+    padding-left: 14px;
+}
+.custom-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: var(--bs-primary);
+    border-radius: 50%;
 }
